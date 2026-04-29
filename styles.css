@@ -1,0 +1,411 @@
+:root {
+  color-scheme: light;
+  --ink: #172026;
+  --muted: #60717b;
+  --line: #d7dee2;
+  --paper: #f6f3ec;
+  --surface: #ffffff;
+  --surface-strong: #edf6f7;
+  --teal: #0f766e;
+  --berry: #a33b5f;
+  --amber: #b66a10;
+  --blue: #315a9d;
+  --shadow: 0 18px 48px rgba(23, 32, 38, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+textarea,
+select,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 18px;
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+.control-panel,
+.output-area {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.control-panel {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.brand-block {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: white;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.brand-block p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.prompt-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+textarea,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fbfcfc;
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 148px;
+  padding: 12px;
+  line-height: 1.5;
+}
+
+select {
+  height: 42px;
+  padding: 0 10px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: auto 1fr 38px;
+  gap: 12px;
+  align-items: center;
+}
+
+.slider-row label {
+  display: block;
+}
+
+input[type="range"] {
+  accent-color: var(--teal);
+}
+
+output {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.primary-action {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--teal);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-action:hover {
+  background: #0c615b;
+}
+
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.metric-strip div {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-strong);
+}
+
+.metric-strip strong {
+  display: block;
+  font-size: 1.1rem;
+}
+
+.metric-strip span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.output-area {
+  min-width: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.timeline-band {
+  min-height: 250px;
+  background:
+    linear-gradient(90deg, rgba(15, 118, 110, 0.12), transparent 42%),
+    linear-gradient(180deg, #101820, #1f2f3a);
+  border-bottom: 1px solid var(--line);
+}
+
+#workflowCanvas {
+  display: block;
+  width: 100%;
+  height: 250px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 18px 0;
+  background: #fbfcfc;
+}
+
+.tab-button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tab-button.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+
+.tab-panel {
+  display: none;
+  padding: 22px;
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-heading span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: #eaf1f2;
+  color: var(--teal);
+  font-weight: 900;
+}
+
+.panel-heading h2 {
+  font-size: 1.12rem;
+}
+
+.prose-output,
+.manuscript,
+.review-list,
+.chapter-list {
+  color: #25323a;
+  line-height: 1.65;
+}
+
+.prose-output {
+  display: grid;
+  gap: 12px;
+}
+
+.prose-output p,
+.manuscript p {
+  margin: 0 0 14px;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-row span {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #eef5f2;
+  color: #315046;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.agent-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfc;
+}
+
+.agent-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.agent-card p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.agent-card strong {
+  color: var(--berry);
+}
+
+.chapter-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.chapter-list li {
+  padding: 12px 14px;
+  border-left: 4px solid var(--blue);
+  background: #f7f9fb;
+}
+
+.review-item {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.review-item strong {
+  color: var(--amber);
+}
+
+@media (max-width: 920px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .control-panel {
+    position: static;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-block {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-strip,
+  .slider-row,
+  .review-item {
+    grid-template-columns: 1fr;
+  }
+
+  .tab-button {
+    flex: 1 1 110px;
+  }
+
+  .tab-panel {
+    padding: 16px;
+  }
+}

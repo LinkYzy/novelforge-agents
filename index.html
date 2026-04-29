@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovelForge Agents</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Novel writing agent workspace">
+        <aside class="control-panel">
+          <div class="brand-block">
+            <span class="brand-mark" aria-hidden="true">NF</span>
+            <div>
+              <h1>NovelForge Agents</h1>
+              <p>Multi-agent novel planning and chapter drafting workflow.</p>
+            </div>
+          </div>
+
+          <form id="storyForm" class="prompt-form">
+            <label for="storySeed">Story seed</label>
+            <textarea
+              id="storySeed"
+              name="storySeed"
+              rows="7"
+              placeholder="A city where memories are traded as currency, and a young archivist discovers a counterfeit past."
+            ></textarea>
+
+            <div class="field-grid">
+              <label>
+                Genre
+                <select id="genre" name="genre">
+                  <option>Science fantasy</option>
+                  <option>Urban mystery</option>
+                  <option>Romantic suspense</option>
+                  <option>Historical adventure</option>
+                  <option>Literary drama</option>
+                </select>
+              </label>
+
+              <label>
+                Tone
+                <select id="tone" name="tone">
+                  <option>Cinematic</option>
+                  <option>Intimate</option>
+                  <option>Darkly witty</option>
+                  <option>Hopeful</option>
+                  <option>Noir</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="slider-row">
+              <label for="chapters">Chapters</label>
+              <input id="chapters" name="chapters" type="range" min="4" max="10" value="6" />
+              <output id="chapterCount" for="chapters">6</output>
+            </div>
+
+            <button class="primary-action" type="submit">
+              <span aria-hidden="true">✦</span>
+              Run agent workflow
+            </button>
+          </form>
+
+          <div class="metric-strip" aria-label="Workflow metrics">
+            <div>
+              <strong id="agentCount">4</strong>
+              <span>agents</span>
+            </div>
+            <div>
+              <strong id="tokenPlan">12k</strong>
+              <span>planned tokens</span>
+            </div>
+            <div>
+              <strong id="qualityScore">92</strong>
+              <span>coherence</span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="output-area">
+          <div class="timeline-band">
+            <canvas id="workflowCanvas" width="900" height="250" aria-label="Agent workflow map"></canvas>
+          </div>
+
+          <nav class="tabs" aria-label="Generated project sections">
+            <button class="tab-button is-active" type="button" data-tab="brief">Brief</button>
+            <button class="tab-button" type="button" data-tab="characters">Characters</button>
+            <button class="tab-button" type="button" data-tab="outline">Outline</button>
+            <button class="tab-button" type="button" data-tab="chapter">Draft</button>
+            <button class="tab-button" type="button" data-tab="review">Review</button>
+          </nav>
+
+          <section class="tab-panel is-active" id="brief" aria-live="polite">
+            <div class="panel-heading">
+              <span>01</span>
+              <h2>Story Intelligence Brief</h2>
+            </div>
+            <div id="briefOutput" class="prose-output"></div>
+          </section>
+
+          <section class="tab-panel" id="characters" aria-live="polite">
+            <div class="panel-heading">
+              <span>02</span>
+              <h2>Character System</h2>
+            </div>
+            <div id="characterOutput" class="card-grid"></div>
+          </section>
+
+          <section class="tab-panel" id="outline" aria-live="polite">
+            <div class="panel-heading">
+              <span>03</span>
+              <h2>Chapter Architecture</h2>
+            </div>
+            <ol id="outlineOutput" class="chapter-list"></ol>
+          </section>
+
+          <section class="tab-panel" id="chapter" aria-live="polite">
+            <div class="panel-heading">
+              <span>04</span>
+              <h2>Opening Chapter Draft</h2>
+            </div>
+            <article id="chapterOutput" class="manuscript"></article>
+          </section>
+
+          <section class="tab-panel" id="review" aria-live="polite">
+            <div class="panel-heading">
+              <span>05</span>
+              <h2>Continuity Review</h2>
+            </div>
+            <div id="reviewOutput" class="review-list"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
